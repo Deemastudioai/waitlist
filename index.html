@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كورس صناعة المحتوى بدون ظهور | ديم</title>
+<meta name="description" content="جهّز ماكينة الفيديوهات مرة، وخلّي الوكيل يشتغل عنك. محتوى إسلامي بدون ما تبين صورتك ولا صوتك. سجّل بقائمة الانتظار.">
+<meta property="og:title" content="كورس صناعة المحتوى بدون ظهور">
+<meta property="og:description" content="جهّزها مرة، وخلّيها تشتغل عنك. سجّل ليوصلك خصم الإطلاق.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23482A41'/%3E%3Cpath fill='%23C8B7D1' d='M20 5l4 11 11 4-11 4-4 11-4-11-11-4 11-4z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#2b1a2d">
+
+<script>
+/* ============================================================
+   عدّل هون بس، بين علامتي التنصيص " "
+   ============================================================ */
+const SETTINGS = {
+  formspree: "xyejjvpz",   // رقم النموذج من Formspree، مثل: xabcdefg
+  price:    "$20", // سعر الإطلاق
+  oldPrice: "$37", // السعر الأصلي. نسبة الخصم بتنحسب لحالها
+  buyLink:  ""     // لما ينزل الكورس: رابط الدفع. النموذج بيتحول لزر شراء لحاله
+};
+</script>
+
+<style>
+@font-face{font-family:"Deem Heading";src:url(media/heading.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Deem Body";src:url(media/body.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ivory:#F7F0E4;--lilac:#C8B7D1;--plum:#482A41;--gold:#C9A36E;--night:#2b1a2d;--line:#48294133;
+--h:"Deem Heading","Noto Naskh Arabic","Geeza Pro",serif;--b:"Deem Body","Noto Sans Arabic","Geeza Pro",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--plum);font:17px/1.8 var(--b);font-variant-numeric:lining-nums;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--h);font-weight:700;margin:0;line-height:1.35;text-wrap:balance}
+h2{font-size:clamp(30px,5.2vw,48px)}
+h3{font-size:22px}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:1120px;margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left))}
+section{padding-block:clamp(60px,9vw,112px)}
+.lead{margin-top:12px;max-width:36em}
+.note{font-size:15px;line-height:1.75}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 30px 10px;border-radius:16px;background:var(--plum);color:var(--ivory);font:700 20px/1.4 var(--h);text-decoration:none;text-align:center;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.night .btn,.bar .btn{background:var(--lilac);color:var(--plum)}
+.price{font-family:var(--b);font-weight:700;white-space:nowrap}
+.price s{display:inline-block;opacity:.65;font-size:.65em;margin-inline-start:.6em}
+
+
+.night{background:var(--night);color:var(--ivory)}
+.strip{background:var(--lilac);text-align:center;padding:9px 18px 11px;font-size:15px;line-height:1.6}
+.strip b{white-space:nowrap}
+
+/* البداية */
+.hero{position:relative;overflow:hidden;padding:0;background:#33203a}
+.hero .in{position:relative;z-index:1;padding-top:22px;padding-bottom:26px}
+.logo{width:84px;height:auto}
+.hero .name{margin-top:24px;color:var(--lilac)}
+.hero h1{font-size:clamp(38px,10.4vw,66px);line-height:1.26;margin-top:4px}
+.hero .lead{max-width:30em}
+.off{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:20px}
+.off b{background:var(--gold);color:var(--night);border-radius:10px;padding:2px 14px 5px;font-weight:700}
+.off .price{font-size:24px}
+.art{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
+@media(min-width:900px){
+ .hero{display:grid;grid-template-columns:1fr}
+ .hero .in,.art{grid-area:1/1}
+ .hero .in{width:100%;padding-block:30px 70px}.hero .in>*{max-width:470px}.hero .in>.logo{width:108px}
+ .hero .name{margin-top:56px}.hero h1{font-size:54px}
+ .art{width:56%;height:100%;object-fit:cover;object-position:50% 100%;justify-self:end;-webkit-mask:linear-gradient(to right,#000 72%,transparent);mask:linear-gradient(to right,#000 72%,transparent)}
+}
+
+/* نموذج قائمة الانتظار */
+.wl{margin-top:20px;text-align:start}
+.wl label{display:block;margin-bottom:6px}
+.f{display:grid;gap:10px}
+.f input{min-height:56px;border-radius:16px;border:1.5px solid var(--plum);background:#fffaf1;color:var(--plum);font:18px/1.4 var(--b);padding:8px 18px;width:100%;text-align:left}
+.f input::placeholder{color:#482a41a6}
+.f .btn{border:0;cursor:pointer;width:100%}
+.f .btn[disabled]{opacity:.6}
+.wl{position:relative}.hp{position:absolute;inset:0 0 auto auto;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.msg{margin-top:10px;font-size:15px;min-height:1.6em}
+.wl.done .f,.wl.done label{display:none}.wl.done .msg{font:700 21px/1.6 var(--h)}
+@media(min-width:560px){.hero .f{grid-template-columns:1fr auto}.hero .f .btn{width:auto}}
+
+/* يومك مع الماكينة */
+.day{display:grid;gap:34px;margin-top:34px}
+.day img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:200px 200px 22px 22px;border:1.5px solid var(--gold)}
+.day b{display:inline-block;background:var(--plum);color:var(--ivory);border-radius:10px;padding:1px 14px 5px;margin:16px 0 6px}
+.day li:nth-child(2) b{background:var(--lilac);color:var(--plum)}
+.does{margin-top:40px}
+.does ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.does li{background:var(--lilac);border-radius:12px;padding:5px 16px 9px}
+@media(max-width:759px){.day li{display:grid;grid-template-columns:118px 1fr;column-gap:18px;align-items:center}.day img{grid-row:1/4;border-radius:80px 80px 16px 16px;aspect-ratio:3/4}.day b{justify-self:start;margin:0 0 4px}}
+@media(min-width:760px){.day{grid-template-columns:repeat(3,1fr);gap:36px}}
+
+/* النماذج */
+.show{display:grid;gap:24px;margin-top:30px}
+.stage{position:relative;width:min(100%,330px);margin-inline:auto}
+.stage video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;border:2px solid var(--gold);background:var(--night)}
+.snd{position:absolute;inset:auto 14px 14px auto;min-height:44px;border:0;border-radius:14px;padding:4px 16px 8px;background:var(--ivory);color:var(--plum);font:16px/1.5 var(--b);cursor:pointer}
+.cap h3{font-size:28px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tags span{border-radius:10px;padding:2px 14px 6px;background:var(--lilac);color:var(--plum)}
+.tags span+span{background:none;color:var(--ivory);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick button{padding:0;border:0;background:none;color:inherit;font:15px/1.5 var(--b);cursor:pointer;text-align:center}
+.pick img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:2px solid transparent;opacity:.72;margin-bottom:6px}
+.pick [aria-pressed=true] img{border-color:var(--gold);opacity:1}
+@media(min-width:900px){.show{grid-template-columns:330px 1fr;gap:28px 70px;align-content:center}.stage{grid-row:1/3;margin:0}.cap{align-self:end}.pick{grid-template-columns:repeat(6,1fr);align-self:start}}
+
+/* الماكينة */
+.flow{margin-top:34px;display:grid;gap:40px}
+.flow h3{margin:18px 0 4px}
+.pan{background:var(--night);color:var(--ivory);border-radius:22px;padding:18px;min-height:236px;font-size:15px;line-height:1.6;overflow:hidden}
+.pan .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pan b{font:700 19px/1.5 var(--h)}
+.sw{display:flex;gap:6px}.sw i{width:22px;height:22px;border-radius:50%;border:1px solid #ffffff55}
+.sty{display:flex;justify-content:center;padding-top:6px}
+.sty img{width:33%;max-width:124px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1.5px solid var(--gold)}
+.sty img:first-child{transform:rotate(6deg) translate(8px,8px)}.sty img:last-child{transform:rotate(-6deg) translate(-8px,8px)}.sty img:nth-child(2){position:relative;z-index:1}
+.fld{border:1.5px dashed var(--lilac);border-radius:12px;padding:10px 14px;color:var(--lilac)}
+.or{text-align:center;padding:4px}
+.tb{display:grid;grid-template-columns:1fr 1fr 1.2fr;border-top:1px solid #ffffff2e;padding:7px 4px}
+.chips{display:flex;gap:8px;margin-top:10px}.chips i,.rv span{font-style:normal;border:1.5px solid var(--lilac);border-radius:10px;padding:3px 14px 5px}
+.chips .on,.rv .on{background:var(--lilac);color:var(--plum)}
+.rv{display:flex;gap:16px;align-items:center}.rv img{width:88px;aspect-ratio:9/15;object-fit:cover;border-radius:12px;border:1.5px solid var(--gold)}
+.rv p{margin-bottom:14px}.rv span{display:inline-block;margin-inline-end:8px}
+@media(min-width:760px){.flow{grid-template-columns:1fr 1fr;gap:44px 36px}}
+.where{display:grid;gap:40px;margin-top:34px}
+.where .tag{color:var(--night);background:var(--lilac);display:inline-block;border-radius:10px;padding:2px 16px 6px;font-size:20px}
+.where .pay{background:none;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.where li{border-top:1px solid #ffffff2e;padding:16px 0}.where ul{margin-top:18px}
+.where b{font:700 24px/1.4 var(--h)}
+@media(min-width:760px){.where{grid-template-columns:1fr 1fr;gap:70px}}
+/* فاتورة الأدوات */
+.zero{display:grid;gap:34px}
+.bill{background:#fffaf1;padding:26px 22px 34px;filter:drop-shadow(0 14px 22px #482a4124);
+ --z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.bill h3{text-align:center;padding-bottom:16px;border-bottom:1.5px dashed var(--plum)}
+.bill li{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bill b{font:700 19px/1.5 var(--h)}
+.bill small{font-size:15px;line-height:1.6;grid-column:1}
+.bill li>span{grid-area:1/2;font:700 23px/1.4 var(--b)}
+.total{display:flex;justify-content:space-between;align-items:center;padding-top:12px;font:700 22px/1.3 var(--h)}
+.total span{font:700 92px/1.1 var(--b)}
+@media(min-width:900px){.zero{grid-template-columns:1fr 440px;gap:80px;align-items:center}}
+
+
+.lil{background:var(--lilac)}
+.lil .pan{background:var(--night)}
+.night .who .no li::before,.night .no li::before{background:var(--lilac)}
+/* إلكِ */
+.her{background:var(--night);color:var(--ivory)}
+.her .in{display:grid;gap:28px}
+.her img{width:min(100%,300px);height:auto;aspect-ratio:1;object-fit:cover;margin-inline:auto;border-radius:200px 200px 22px 22px;border:1.5px solid var(--gold)}
+@media(min-width:900px){.her .in{grid-template-columns:400px 1fr;gap:80px;align-items:center}.her img{width:100%}}
+/* الرزق */
+.riz{display:grid;gap:0;margin:28px 0 30px}
+.riz li{border-top:1px solid var(--line);padding:16px 0 18px}
+.riz li:last-child{border-bottom:1px solid var(--line)}
+@media(min-width:760px){.riz li{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:baseline}}
+.prod{background:var(--lilac);border-radius:20px;padding:20px 22px 24px;margin-bottom:22px}
+.prod ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.prod li{background:var(--ivory);border-radius:12px;padding:5px 16px 8px}
+.ticks{margin-top:20px}
+.ticks li{position:relative;padding:5px 28px 5px 0}
+
+/* المحتويات */
+.toc{display:grid;gap:30px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:10px 0;cursor:pointer;font:700 21px/1.45 var(--h);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px 5px 6px;border:solid var(--plum);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details ul{padding:0 0 20px}
+details li{position:relative;padding:3px 24px 3px 0}
+details li::before,.ticks li::before{content:"";position:absolute;right:0;top:.72em;width:14px;height:14px;background:var(--gold);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+details p{padding-bottom:20px}
+@media(min-width:900px){.toc{grid-template-columns:340px 1fr;gap:80px}.toc header{position:sticky;top:40px;align-self:start}}
+
+/* الكود والمهارات */
+.gl{display:grid;gap:24px;margin-top:32px}
+.gl li{border-top:2px solid var(--plum);padding-top:14px}
+.gl h3{margin-bottom:4px}
+.free{margin-top:34px;background:var(--ivory);border-radius:18px;padding:18px 22px 20px}
+@media(min-width:760px){.gl{grid-template-columns:repeat(6,1fr);gap:34px 44px}.gl li{grid-column:span 2}.gl li:nth-child(-n+2){grid-column:span 3}}
+
+/* لمين */
+.who{display:grid;gap:44px}
+.who .no li::before{background:var(--plum);clip-path:none;height:2.5px;width:13px;top:1.05em}
+@media(min-width:760px){.who{grid-template-columns:1fr 1fr;gap:70px}}
+
+/* صندوق الشراء: قوس الهوية */
+.arch{max-width:560px;margin-inline:auto;filter:drop-shadow(0 18px 30px #482a4126)}
+.arch>svg{width:100%;margin-bottom:-1px}
+.arch>div{background:var(--lilac);padding:0 2.07% 2.07%}
+.arch>div>div{border:solid var(--gold);border-width:0 1.5px 1.5px;padding:0 clamp(16px,5vw,44px) 32px;text-align:center}
+.arch h2{font-size:clamp(28px,7.4vw,38px)}
+.arch ul{text-align:start;margin:18px 0 22px}
+.arch li{padding-block:4px}
+.arch .price{font-size:46px;line-height:1.4;display:block;margin-bottom:14px}
+.arch .btn{width:100%}
+.arch .note{margin-top:14px}
+
+footer{padding:44px 0 calc(110px + env(safe-area-inset-bottom));text-align:center;font-size:15px}
+footer svg{margin:0 auto 14px;width:92px}
+.end{padding-bottom:56px}.end .btn{margin-top:22px;padding:8px 30px 10px;display:inline-flex}
+footer a:not(.btn){display:inline-block;padding:8px}
+
+.bar{position:fixed;inset:auto 0 0;z-index:5;background:var(--night);color:var(--ivory);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.bar.on{transform:none;visibility:visible}
+.bar .price{font-size:22px}.bar .btn{min-height:48px;padding:5px 22px 8px;font-size:18px}
+@media(min-width:900px){.bar{display:none}footer{padding-bottom:50px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+
+<div class="strip" data-pre>الكورس قريباً، وبينزل <b data-off>بخصم 45%</b> لفترة محدودة</div>
+
+<header class="hero night" id="top">
+  <div class="in">
+    <svg class="logo" viewBox="0 0 560 292" role="img" aria-label="ديم"><use href="#deem"/></svg>
+    <p class="name">كورس صناعة المحتوى بدون ظهور</p>
+    <h1>جهّز الماكينة مرة، وخلّيها تشتغل عنك</h1>
+    <p class="lead">اعمل فيديوهات إسلامية نافعة بدون ما تبين صورتك ولا صوتك. الوكيل بيشيل عنك شغل المونتاج، ومحتواك ممكن يصير باب رزق حلال من بيتك.</p>
+    <div class="off"><b data-off data-pre>خصم 45%</b><span class="price" data-price>$20<s>$37</s></span><span data-pre>لفترة محدودة عند الإطلاق</span></div>
+    <form class="wl" data-wl action="" method="post" novalidate>
+      <label for="em1">إيميلك</label>
+      <div class="f"><input id="em1" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" required placeholder="name@example.com"><button class="btn" type="submit">سجّلني بالقائمة</button></div>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg" role="status"></p>
+    </form>
+  </div>
+  <img class="art" src="media/desk.webp" width="1080" height="1080" alt="رسم لامرأة بعباية وبلا ملامح، جالسة على مكتبها في الليل وأمامها لابتوب">
+</header>
+
+<main>
+<!-- ================= يومك ================= -->
+<section>
+  <div class="in">
+    <h2>ما بضل يومك كله على فيديو واحد</h2>
+    <p class="lead">إنت بتقرر وبتراجع، والشغل الطويل بيصير وإنت بتعيش يومك.</p>
+    <ol class="day">
+      <li><img src="media/read.webp" alt="" loading="lazy"><b>إنت</b><h3>اختار وانسخ</h3><p>اختار فكرة أو فيديو مرجعي. الماكينة بتكتب أمر الإنتاج كامل، وإنت بتنسخه للأداة.</p></li>
+      <li><img src="media/birds.webp" alt="" loading="lazy"><b>الوكيل</b><h3>بيشتغل وإنت بيومك</h3><p>بيجهّز المشاهد والحركة والصوت والكابشن، وإنت مع أهلك، أو بشغلك، أو بوردك من القرآن.</p></li>
+      <li><img src="media/tree.webp" alt="" loading="lazy"><b>إنت</b><h3>راجع وانشر</h3><p>بتشوف النتيجة، بتطلب تعديل إذا بدك، وبتنشر لما ترضى عنها.</p></li>
+    </ol>
+    <div class="does"><h3>شو بتشيل عنك؟</h3>
+      <ul><li>جمع الترندات</li><li>جدول المشاهد</li><li>رسم الشخصية</li><li>الموشن</li><li>الصوت</li><li>الكابشن</li><li>ترتيب التعديلات</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= النماذج ================= -->
+<section class="night">
+  <div class="in">
+    <h2>هيك بيطلع الشغل بدون ما تظهر</h2>
+    <p class="lead">ريلز حقيقية من حساب ديم. اختار وحدة، وتحتها مكتوب بأي أداة انعملت.</p>
+    <div class="show">
+      <div class="stage"><video id="player" aria-label="نموذج من ريلز ديم" src="media/dua.mp4" poster="media/dua.webp" muted loop playsinline preload="none"></video><button class="snd" id="snd" type="button">شغّل الصوت</button></div>
+      <div class="cap" aria-live="polite"><h3 id="ct"></h3><div class="tags"><span id="c1"></span><span id="c2"></span></div><p id="cd"></p></div>
+      <div class="pick" id="pick"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= كيف بتشتغل ================= -->
+<section class="lil" id="machine">
+  <div class="in">
+    <h2>كيف بتشتغل الماكينة؟</h2>
+    <p class="lead">لوحة بتفتح من متصفحك، بدون برمجة. أربع خطوات، وأول وحدة بتعملها مرة بس.</p>
+    <ol class="flow">
+      <li><div class="pan" aria-hidden="true"><div class="row"><b>هويتي</b><span class="sw"><i style="background:#F7F0E4"></i><i style="background:#C8B7D1"></i><i style="background:#482A41"></i><i style="background:#C9A36E"></i></span></div>
+        <div class="sty"><img src="media/candle.webp" alt=""><img src="media/shade.webp" alt=""><img src="media/dua.webp" alt=""></div></div>
+        <h3>حط هويتك مرة وحدة</h3><p>ألوانك وخطوطك واللوجو والشخصية والستايل. بتنحفظ لكل فيديو جديد.</p></li>
+      <li><div class="pan" aria-hidden="true"><div class="row"><b>الفيديو المرجعي</b></div><div class="fld">رابط الفيديو أو الملف</div><div class="or">أو</div>
+        <div class="tb"><span>ترند 1</span><span>الرابط</span><span>ليش نجح</span></div><div class="tb"><span>ترند 2</span><span>الرابط</span><span>ليش نجح</span></div></div>
+        <h3>ضيف مرجع، أو خلّي الأداة تدوّر</h3><p>فيديو عجبك أسلوبه، أو جدول ترندات بيجمعه لك Muse وبتختار منه.</p></li>
+      <li><div class="pan" aria-hidden="true"><div class="row"><b>الصوت</b></div><div class="chips"><i>صوت المقطع</i><i class="on">صوت جديد</i></div><div class="chips"><i class="on">فصحى</i><i>مصري</i><i>لهجة ثانية</i></div><div class="chips"><i>ذكر</i><i class="on">أنثى</i></div></div>
+        <h3>اختار الصوت، ومش لازم يكون صوتك</h3><p>صوت المقطع الأصلي، أو صوت جديد مولّد. بتسمع عيّنة قصيرة أول، لأن دقة اللهجة بتختلف حسب الأداة.</p></li>
+      <li><div class="pan" aria-hidden="true"><div class="row"><b>جاهز للمراجعة</b></div><div class="rv"><img src="media/righteous.webp" alt=""><div><p>من ثانية 4 لثانية 6: كبّر النص</p><span>اطلب تعديل</span><span class="on">اعتمد</span></div></div></div>
+        <h3>انسخ الأمر، وراجع النتيجة</h3><p>بتسجّل ملاحظاتك بالثانية، والماكينة بترتبها برسالة وحدة للوكيل.</p></li>
+    </ol>
+    <p class="note" style="margin-top:26px">الرسومات توضيحية. الأداة اللي بتشغّل كود ممكن تعطيك فيديو جاهز، وغيرها بتعطيك صور ومقاطع بتركّبها على Edits.</p>
+  </div>
+</section>
+
+<!-- ================= الرزق ================= -->
+<section>
+  <div class="in">
+    <h2>محتواك ممكن يصير باب رزق حلال</h2>
+    <p class="lead">من بيتك، وبوقتك، وبدون ما تظهر. اختار باب واحد وابدأ فيه، وإنت اللي بتقرر شو بتعرض ومع مين بتشتغل.</p>
+    <ul class="riz">
+      <li><h3>منتجات رقمية إسلامية</h3><p>منتج من تصميمك، ومحتواك بيعرّف الناس عليه.</p></li>
+      <li><h3>فيديوهات لغيرك</h3><p>ريلز بدون ظهور لأصحاب المشاريع والصفحات.</p></li>
+      <li><h3>تعاونات وإعلانات</h3><p>تعرض منتج أو خدمة بترضى عنها لصفحتك.</p></li>
+      <li><h3>كليبنج مدفوع</h3><p>مقاطع قصيرة لحملات بيفتحها أصحاب المحتوى نفسهم.</p></li>
+      <li><h3>المشاهدات</h3><p>منصات بتدفع على محتواك الأصلي، بعد ما تحقق الشروط وتنقبل.</p></li>
+      <li><h3>العمولة</h3><p>ترشيح منتج جربته فعلاً، برابط خاص فيك.</p></li>
+    </ul>
+    <div class="prod"><h3>أفكار لمنتجك الأول</h3>
+      <ul><li>بلانر رمضان</li><li>جداول حفظ القرآن</li><li>بطاقات أذكار</li><li>تصاميم وخلفيات</li><li>أنشطة إسلامية للأطفال</li></ul></div>
+    <p class="note">الرزق بيد الله، وما حدا بيضمن لك رقم. النتيجة بتعتمد على سعيك واستمرارك وشروط كل منصة.</p>
+  </div>
+</section>
+
+<!-- ================= إلكِ: القسم المخصص للنساء ================= -->
+<section class="her">
+  <div class="in">
+    <img src="media/tea.webp" alt="رسم لامرأتين بلا ملامح، قاعدات مع بعض تحت قوس" loading="lazy" width="720" height="720">
+    <div>
+      <h2>وإلكِ إنتِ، من بيتك</h2>
+      <p class="lead">ربة بيت أو بنت حابة تعملي محتوى، وما بدك صورتك ولا صوتك على السوشيال ميديا؟ هالطريقة بتناسبك:</p>
+      <ul class="ticks">
+        <li>بتظهر مكانك شخصية بعباية وبلا ملامح</li>
+        <li>الصوت مولّد أو من المقطع الأصلي، مش صوتك</li>
+        <li>بتشتغلي بين مشاغل البيت، والوكيل بيكمّل</li>
+        <li>بتبدئي بمنتج بسيط، مثل بلانر رمضان أو أنشطة لأولادك وأولاد غيرك</li>
+      </ul>
+      <p class="note" style="margin-top:16px">بالكورس صفحة خاصة إلك: أفكار، ومثال لأسبوع شغل، وخطوات بتحمي خصوصيتك.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= شو بيوصلك ================= -->
+<section class="lil">
+  <div class="in">
+    <h2>شو بيوصلك مع الكورس؟</h2>
+    <p class="lead">كورس PDF بالعربي، خطوة بخطوة، ومعه الملفات اللي بتشتغل عنك:</p>
+    <ul class="gl">
+      <li><h3>ماكينة الفيديوهات</h3><p>لوحة جاهزة، ومعها الكود والبرومبت لتبني نسخة على مقاسك.</p></li>
+      <li><h3>جدول الترند وأمر الجدولة</h3><p>الوكيل بياخد الفكرة الجاية وبيجهّز مسودة تراجعها، بالأدوات اللي بتدعم الجدولة.</p></li>
+      <li><h3>مهارة «ستايل الريلز القصصي»</h3><p>بتعلّم الوكيل ستايل ثابت، فحسابك بيضل شكله واحد.</p></li>
+      <li><h3>مهارة الفيديوهات الدينية</h3><p>شخصيات بلا ملامح، وتنبيه لمراجعة الآيات والأحاديث من مصدرها.</p></li>
+      <li><h3>مهارة الموشن العامة</h3><p>لأي موضوع ثاني: أسئلة، جدول مشاهد، عيّنة، ثم فيديو.</p></li>
+    </ul>
+    <p class="free"><b>وصفحة الستايلات مجانية للكل.</b> علّق بكلمة «موشن» على ريلز ديم بـInstagram، وبنرسلها إلك.</p>
+  </div>
+</section>
+
+<!-- ================= الأدوات ================= -->
+<section>
+  <div class="in zero">
+    <div>
+      <h2>بدون اشتراكات AI مدفوعة</h2>
+      <p class="lead">المسار الأساسي كله على خطط مجانية. وإذا بدك أتمتة أكثر، الماكينة بتمشي كمان مع:</p>
+      <ul class="ticks">
+        <li><b>Instinct:</b> مجاني حالياً، والدخول إله بدعوة</li>
+        <li><b>Muse:</b> مجاني بحد استخدام، ومتوفر ببلدان محددة</li>
+        <li><b>Gemini Neon Task:</b> مدفوع، مع Google AI Pro أو Ultra</li>
+        <li><b>Claude:</b> خيار برو مدفوع</li>
+      </ul>
+    </div>
+    <div>
+      <div class="bill"><h3>فاتورة المسار الأساسي</h3>
+        <ul>
+          <li><b>Gemini</b><span>0</span><small>الأفكار والسكريبت والصور</small></li>
+          <li><b>Google AI Studio</b><span>0</span><small>تحويل النص لصوت</small></li>
+          <li><b>Google Antigravity</b><span>0</span><small>بناء الموشن، بحد أسبوعي</small></li>
+          <li><b>Edits من Instagram</b><span>0</span><small>المونتاج والتصدير</small></li>
+        </ul>
+        <div class="total">مجموع الاشتراكات <span>0</span></div></div>
+      <p class="note" style="margin-top:14px">حسب الخطط المجانية بشهر 12/2026، ولكل أداة حد استخدام. التوفر بيختلف حسب البلد والحساب.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= لمين ================= -->
+<section class="night">
+  <div class="in who">
+    <div><h2>هالكورس إلك إذا</h2><ul class="ticks">
+      <li>وقتك ضيق وما بدك تقضيه بالمونتاج</li>
+      <li>ما بدك صورتك ولا صوتك على السوشيال ميديا</li>
+      <li>حابب تنشر محتوى إسلامي نافع ومرتب</li>
+      <li>بتدور على باب رزق حلال من بيتك</li>
+      <li>أول مرة بتجرب الذكاء الاصطناعي</li></ul></div>
+    <div><h2>ومش إلك إذا</h2><ul class="ticks no">
+      <li>بدك دخل مضمون بدون شغل</li>
+      <li>بدك أداة تنشر عنك بدون ما تراجع</li>
+      <li>بدك دروس فيديو، لأن الكورس ملف PDF</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= المحتويات ================= -->
+<section>
+  <div class="in toc">
+    <header><h2>شو جوا الكورس؟</h2><p class="lead">اضغط على أي قسم وشوف تفاصيله.</p></header>
+    <div>
+      <details><summary>ابدأ من هون</summary><ul><li>شو يعني محتوى بدون ظهور</li><li>شو المجاني وشو المدفوع</li><li>تجهيز الأدوات، واختيار مجالك، وهوية بسيطة لحسابك</li></ul></details>
+      <details><summary>الشخصية والصور</summary><ul><li>الكاركتر شيت خطوة خطوة، وليش الخلفية رمادية</li><li>نسخة بدون ملامح</li><li>كيف تحط الشخصية داخل مشهد</li></ul></details>
+      <details><summary>الأتوميشن</summary><ul><li>ملف الترند: Muse بيجمع لك الروابط بملف Excel</li><li>ماكينة الفيديوهات من أول تشغيل، ومن مرجع لفيديو</li><li>ربط Google Drive بالوكيل</li><li>ملف المهارة: درّب الوكيل مرة وحدة</li><li>التشغيل على Instinct وGemini Neon Task</li><li>برومبت بناء لوحتك إنت</li><li>حلول جاهزة إذا تعطّل شي</li></ul></details>
+      <details><summary>السكريبت والصوت</summary><ul><li>بنك أفكار من أسئلة الناس</li><li>الهوك: أول ثلاث ثواني، وجدول المشاهد</li><li>الصوت: من المقطع الأصلي، أو مولّد من Instinct أو Muse أو Google AI Studio أو Gemini Pro</li></ul></details>
+      <details><summary>الموشن بإيدك</summary><ul><li>Google Antigravity: من عيّنة 3 ثواني للفيديو الكامل</li></ul></details>
+      <details><summary>المونتاج في Edits</summary><ul><li>المونتاج خطوة خطوة</li><li>نص مقروء بمكان آمن على الشاشة</li><li>فحص الجودة قبل النشر</li></ul></details>
+      <details><summary>الكليبنج الإسلامي</summary><ul><li>سبع خطوات من المحاضرة للمقطع</li><li>مثال كامل 35 ثانية</li><li>قواعد للآية والحديث</li></ul></details>
+      <details><summary>أبواب الرزق من المحتوى</summary><ul><li>ست طرق، وتختار وحدة تبدأ فيها</li><li>عرض خدمة ريلز بدون ظهور</li><li>منتجات رقمية إسلامية: أفكار وكيف تبدأ</li><li>تعاونات وإعلانات للغير</li><li>لربات البيوت والبنات: أفكار، ومثال لأسبوع، وخطوات خصوصية</li><li>شروط YouTube، ومحتوى الـAI</li></ul></details>
+      <details><summary>بونص: تسويق المحتوى</summary><ul><li>ترتيب حسابك وحزمة نشر لكل فيديو</li><li>من فيديو واحد لخمس قطع</li><li>من التعليق للعميل</li><li>خطة 30 يوم</li></ul></details>
+      <details><summary>الهدايا والمراجع</summary><ul><li>روابط الماكينة والمهارات</li><li>مراجع مشاهدة إسلامية</li><li>المصادر الرسمية وتاريخ التحقق</li></ul></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= التسجيل ================= -->
+<section id="join" style="padding-top:20px">
+  <div class="in"><div class="arch">
+    <svg viewBox="0 0 968 230" aria-hidden="true"><path fill="#C8B7D1" d="M0 230V215C0 165 45 140 130 115L484 0 838 115C923 140 968 165 968 215V230Z"/><path fill="none" stroke="#C9A36E" stroke-width="2.6" d="M21 230V217C21 176 62 156 142 132L484 21 826 132C906 156 947 176 947 217V230"/><path fill="#C9A36E" d="M484 82l7 27 27 7-27 7-7 27-7-27-27-7 27-7zM428 136l3 11 11 3-11 3-3 11-3-11-11-3 11-3zM540 136l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/></svg>
+    <div><div>
+      <h2>خلّي مكانك محجوز</h2>
+      <p style="margin:10px 0 12px"><span data-pre>أول ما ينزل الكورس بيوصلك إيميل فيه الرابط، <b data-off>وخصم 45%</b> لفترة محدودة.</span></p>
+      <span class="price" data-price>$20<s>$37</s></span>
+      <form class="wl" data-wl action="" method="post" novalidate>
+      <label for="em2">إيميلك</label>
+      <div class="f"><input id="em2" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" required placeholder="name@example.com"><button class="btn" type="submit">سجّلني بالقائمة</button></div>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg" role="status"></p>
+    </form>
+      <p class="note">بنستخدم إيميلك بس لنخبرك عن الكورس.</p>
+    </div></div>
+  </div></div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="in toc">
+    <header><h2>أسئلة ممكن تكون ببالك</h2></header>
+    <div>
+      <details><summary>ما عندي أي خبرة، بزبط معي؟</summary><p>أيوه. الكورس مكتوب للمبتدئ، وكل مصطلح جديد مشروح، والبرومبتات جاهزة للنسخ.</p></details>
+      <details><summary>رح تبين صورتي أو صوتي؟</summary><p>لا. الشخصية مرسومة وبلا ملامح، والصوت من المقطع الأصلي أو مولّد بالذكاء الاصطناعي. Instinct وMuse بيولّدوا صوت للسكريبت بدون ربط أي أداة ثانية، وبتقدر تستخدم Google AI Studio. وGemini Pro (مدفوع) بيولّد الصوت بنفسه.</p></details>
+      <details><summary>الماكينة بتشتغل لحالها تماماً؟</summary><p>الماكينة بتكتب أمر الإنتاج، والوكيل بيشتغل على المشاهد والموشن والكابشن. عليك تختار المرجع، وتنسخ الأمر، وتراجع النتيجة، وتنشر.</p></details>
+      <details><summary>لازم أدفع اشتراكات؟</summary><p>لا. المسار الأساسي بيمشي على خطط مجانية إلها حد استخدام. لما يخلص الحد بتستنى يتجدد. Gemini Neon Task وClaude خيارات مدفوعة لمين بده أكثر.</p></details>
+      <details><summary>بقدر أشتغل من الجوال؟</summary><p>أيوه. الأفكار والصور على Gemini، والتركيب على Edits. وتطبيق Google Antigravity صار على الجوال كمان: بدّه Android 14 أو iOS 26 أو أحدث، ومش متاح بكل الدول. إخراج فيديو الموشن الكامل أضمن من الكمبيوتر.</p></details>
+      <details><summary>كم رح يدخل علي؟</summary><p>الرزق بيد الله، وما حدا بيقدر يوعدك برقم. الكورس بيشرح الأبواب وشروطها وأول خطوة بكل باب، والباقي على سعيك واستمرارك.</p></details>
+      <details><summary>الكورس للرجال ولا للنساء؟</summary><p>للكل. نفس الخطوات ونفس الملفات. وفيه قسم خاص لربات البيوت والبنات اللي ما بدهن صورتهن أو صوتهن يبينوا.</p></details>
+      <details><summary>كيف بيوصلني الكورس؟ وفي استرجاع؟</summary><p>ملف PDF مع الماكينة والمهارات على إيميلك مباشرة بعد الدفع. وما في استرجاع لأنه منتج رقمي بيوصلك كامل، فاقرأ المحتويات منيح قبل الشراء.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="night">
+  <svg viewBox="0 0 560 292" role="img" aria-label="ديم"><use href="#deem"/></svg>
+  <a href="https://www.instagram.com/deem_reminders/" dir="ltr">@deem_reminders</a>
+</footer>
+
+<div class="bar" id="bar"><span class="price" data-price>$20<s>$37</s></span><a class="btn" data-go href="#join">سجّل بالقائمة</a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="deem" viewBox="0 0 560 292"><path fill="currentColor" fill-rule="evenodd" d="M36.0 287.3C35.9 287.0 35.8 284.9 35.9 281.6C36.1 276.0 35.7 269.9 35.1 267.2C34.9 266.4 34.6 264.5 34.4 263.1C34.2 261.8 33.9 260.3 33.7 260.0C33.2 258.9 32.8 257.1 32.8 256.5C32.8 256.1 32.5 255.1 32.1 254.1C31.8 253.2 31.5 252.2 31.5 251.9C31.5 251.6 31.3 251.0 31.0 250.5C30.8 250.0 30.4 248.9 30.3 248.2C30.1 247.4 29.8 246.4 29.5 245.8C29.2 245.3 29.0 244.6 29.0 244.2C29.0 243.8 28.7 243.1 28.4 242.7C28.0 242.3 27.8 241.8 27.8 241.6C27.8 241.3 26.5 238.0 25.6 236.1C25.4 235.7 24.9 234.4 24.5 233.2C24.1 232.1 23.4 230.7 23.1 230.1C22.8 229.6 22.5 228.7 22.4 228.1C22.3 227.6 22.0 226.6 21.6 225.9C21.3 225.2 20.9 224.1 20.7 223.5C19.3 219.4 18.7 217.5 18.4 216.0C18.2 215.2 17.8 214.1 17.6 213.4C17.0 212.0 16.1 208.5 15.6 205.9C15.4 204.9 15.1 203.1 14.8 201.9C14.5 200.6 14.2 198.4 14.0 197.0C13.9 195.5 13.6 194.0 13.5 193.6C13.3 193.1 13.2 189.1 13.2 178.8C13.1 164.6 13.3 161.1 14.2 156.1C14.4 155.4 14.5 154.2 14.6 153.4C14.7 152.6 15.0 151.2 15.3 150.3C15.5 149.4 15.8 148.1 15.8 147.4C15.8 146.8 16.0 145.6 16.3 144.8C16.6 144.0 17.0 142.7 17.1 141.9C17.5 140.3 20.1 132.6 20.5 132.1C20.6 132.0 21.1 130.8 21.6 129.5C22.2 128.2 22.8 126.8 23.1 126.4C23.5 126.1 23.8 125.4 23.9 125.0C24.0 124.6 24.2 124.2 24.4 124.0C24.6 123.8 25.1 123.0 25.5 122.2C25.9 121.4 26.8 120.0 27.5 119.1C28.2 118.3 28.9 117.1 29.1 116.6C29.3 116.2 29.6 115.8 29.7 115.7C29.8 115.7 30.2 115.3 30.5 114.8C31.4 113.2 33.7 110.5 37.7 106.3C41.0 102.8 41.6 102.0 42.0 100.2C42.1 99.4 42.7 97.6 43.3 96.2C43.8 94.8 44.4 93.2 44.5 92.6C44.7 92.1 45.1 91.2 45.4 90.6C45.7 90.0 46.0 89.3 46.0 89.1C46.0 88.8 46.3 88.2 46.7 87.7C47.1 87.2 47.8 86.2 48.2 85.4C48.7 84.6 49.2 83.9 49.4 83.7C49.6 83.6 49.7 83.3 49.7 83.0C49.8 82.6 51.0 80.5 52.3 78.8C53.7 77.0 59.0 71.5 59.8 71.1C60.2 70.9 60.8 70.5 61.1 70.1C61.4 69.8 61.9 69.5 62.1 69.5C62.3 69.5 62.6 69.3 62.9 69.0C63.4 68.4 65.6 67.2 66.9 66.8C68.2 66.3 69.9 65.6 71.2 64.9C72.6 64.2 75.9 63.3 78.4 63.0C79.3 62.9 80.9 62.6 82.0 62.4C85.5 61.6 86.1 61.6 92.6 61.6C97.8 61.7 99.4 61.7 100.8 62.1C101.6 62.3 103.8 62.6 105.6 62.8C107.4 62.9 109.2 63.2 109.7 63.4C110.2 63.6 111.3 63.9 112.2 64.0C113.1 64.2 114.9 64.6 116.1 65.0C117.4 65.4 119.8 66.1 121.6 66.6C123.4 67.2 125.0 67.7 125.2 67.8C125.5 67.9 126.1 68.1 126.6 68.2C127.2 68.3 128.6 68.9 129.8 69.4C130.9 69.9 132.2 70.4 132.6 70.5C133.0 70.6 134.8 71.5 136.6 72.4C138.4 73.3 140.0 74.0 140.2 74.0C140.3 74.0 140.6 74.2 140.8 74.4C140.9 74.6 141.2 74.7 141.5 74.7C141.7 74.7 142.6 75.1 143.4 75.5C144.2 75.9 145.7 76.6 146.8 77.0C147.8 77.5 148.9 78.1 149.2 78.3C149.5 78.5 150.0 78.8 150.2 78.8C150.4 78.8 151.2 79.1 151.9 79.5C152.6 79.9 153.4 80.2 153.8 80.2C154.1 80.2 154.6 80.4 154.9 80.6C155.4 81.0 157.3 81.8 160.1 82.7C160.8 83.0 161.8 83.4 162.4 83.7C162.9 84.0 163.5 84.2 163.7 84.2C164.0 84.2 164.5 84.5 165.0 84.7C165.5 85.0 166.2 85.3 166.5 85.4C166.8 85.5 167.7 85.8 168.5 86.1C170.7 87.1 177.5 89.8 179.3 90.4C180.2 90.7 181.8 91.3 182.8 91.6C183.8 92.0 185.0 92.5 185.6 92.7C186.2 93.0 187.0 93.2 187.5 93.3C187.9 93.3 188.8 93.5 189.3 93.9C189.9 94.2 191.0 94.6 191.8 94.8C192.5 94.9 193.7 95.3 194.3 95.5C194.9 95.8 195.8 96.0 196.1 96.0C196.5 96.0 197.4 96.3 198.3 96.6C201.9 97.9 203.2 98.3 205.0 98.6C206.0 98.8 207.5 99.1 208.2 99.3C209.0 99.6 210.2 99.8 210.9 99.7C211.7 99.7 212.7 100.0 213.4 100.3C214.1 100.6 215.3 100.9 216.4 100.9C217.3 101.0 218.7 101.2 219.4 101.5C220.1 101.7 221.9 102.1 223.4 102.4C224.9 102.6 227.1 103.0 228.4 103.2C229.6 103.5 231.9 103.8 233.5 103.9C235.0 103.9 236.5 104.1 236.7 104.2C237.3 104.6 240.7 104.9 246.2 105.3C248.8 105.4 252.5 105.7 254.5 105.9C270.9 107.5 317.2 107.3 332.4 105.5C334.7 105.2 337.8 104.9 339.1 104.8C340.5 104.6 342.4 104.4 343.2 104.2C344.1 104.0 345.8 103.6 347.0 103.4C349.0 103.0 353.7 102.0 356.1 101.5C356.7 101.3 357.8 101.1 358.6 101.0C359.4 100.9 360.8 100.6 361.7 100.3C362.5 100.0 363.7 99.8 364.2 99.8C364.7 99.8 365.6 99.5 366.3 99.1C366.9 98.8 367.8 98.5 368.2 98.5C368.6 98.5 369.4 98.3 370.0 98.0C370.6 97.8 371.6 97.5 372.1 97.4C372.7 97.3 373.6 96.9 374.2 96.6C374.9 96.3 375.6 96.0 375.9 96.0C376.1 96.0 376.9 95.7 377.6 95.4C378.3 95.0 379.2 94.8 379.5 94.8C379.9 94.8 380.5 94.5 380.8 94.3C381.2 94.0 382.0 93.6 382.6 93.5C383.2 93.4 384.7 92.7 385.9 92.1C387.1 91.5 388.7 90.7 389.4 90.5C392.8 89.1 404.8 83.2 406.0 82.2C406.6 81.8 407.3 81.4 407.7 81.2C410.0 80.4 418.3 73.6 420.2 70.9C420.7 70.2 421.5 69.4 421.9 68.9C422.3 68.5 423.2 67.3 423.8 66.4C424.5 65.4 425.5 63.9 426.1 63.0C426.7 62.1 427.3 61.2 427.3 61.1C427.3 60.9 427.5 60.5 427.9 60.2C428.2 59.8 429.0 58.5 429.7 57.2C430.4 55.8 431.3 54.3 431.7 53.7C432.1 53.1 432.9 51.8 433.6 50.8C434.9 48.9 435.6 48.4 436.6 49.1C437.6 49.7 437.9 50.9 437.4 52.0C437.0 52.7 436.9 53.7 436.8 57.1C436.7 60.6 436.6 61.6 436.2 62.5C435.9 63.4 435.7 64.6 435.6 66.8C435.5 69.2 435.3 70.2 434.8 71.2C434.5 72.1 434.2 73.0 434.2 73.9C434.3 74.7 434.0 75.9 433.6 76.9C433.3 77.8 432.9 79.0 432.7 79.7C432.6 80.3 432.3 81.1 432.0 81.5C431.8 81.8 431.4 82.6 431.3 83.2C431.1 83.8 430.9 84.3 430.8 84.4C430.7 84.4 430.5 84.9 430.4 85.3C430.3 85.8 429.9 86.6 429.5 87.2C429.1 87.8 428.7 88.5 428.7 88.7C428.7 88.8 428.4 89.4 428.0 89.8C427.6 90.3 427.1 91.1 426.7 91.7C426.3 92.7 425.0 94.4 422.9 96.8C422.6 97.1 422.1 97.8 421.8 98.2C421.2 99.1 418.8 101.6 416.6 103.7C416.0 104.4 414.7 105.6 413.9 106.4C413.1 107.2 411.8 108.3 411.0 108.8C410.2 109.3 409.1 110.2 408.4 110.7C407.7 111.3 406.7 112.0 406.1 112.4C405.6 112.8 404.8 113.3 404.4 113.6C403.3 114.4 398.6 116.9 397.9 117.1C397.6 117.2 397.1 117.6 396.8 117.9C396.5 118.2 396.1 118.5 395.9 118.5C395.6 118.5 395.1 118.7 394.7 119.0C393.9 119.6 388.2 122.5 387.9 122.5C387.7 122.5 387.2 122.8 386.7 123.1C386.2 123.5 385.2 123.9 384.6 124.0C383.9 124.2 383.1 124.4 382.9 124.6C382.6 124.8 382.0 125.1 381.5 125.2C381.0 125.4 379.3 125.9 377.8 126.5C374.4 127.7 371.5 128.6 369.2 129.2C368.4 129.5 367.3 129.8 366.9 130.1C366.2 130.4 363.4 131.2 359.2 132.1C358.4 132.3 356.1 132.8 354.1 133.3C352.2 133.8 349.4 134.3 347.9 134.5C346.4 134.7 344.4 135.0 343.5 135.2C342.6 135.5 340.8 135.8 339.5 135.8C338.2 135.9 336.3 136.1 335.2 136.3C334.2 136.5 331.6 136.8 329.4 137.0C327.2 137.2 324.1 137.5 322.5 137.8C320.3 138.2 317.9 138.4 312.1 138.5C308.0 138.6 303.9 138.8 303.0 139.0C297.2 139.9 279.5 139.9 266.6 139.0C262.9 138.7 257.4 138.4 254.4 138.2C251.3 138.1 248.0 137.9 247.1 137.7C244.0 137.3 241.9 137.0 239.2 136.9C237.8 136.8 235.7 136.5 234.6 136.2C233.5 136.0 232.0 135.8 231.2 135.8C230.0 135.8 227.6 135.4 225.1 134.8C224.6 134.6 223.6 134.5 223.0 134.5C222.4 134.5 221.4 134.3 220.9 134.1C220.3 134.0 218.5 133.6 216.9 133.4C215.2 133.1 213.4 132.8 212.9 132.6C212.3 132.4 210.9 132.1 209.8 131.9C206.5 131.3 200.0 129.7 197.4 128.7C197.0 128.6 195.8 128.3 194.8 128.0C193.7 127.8 192.4 127.3 191.8 127.0C191.1 126.7 190.4 126.5 190.1 126.5C189.8 126.5 189.0 126.2 188.2 125.9C187.5 125.6 186.5 125.2 186.0 125.1C185.5 125.0 184.8 124.7 184.3 124.5C183.9 124.2 183.1 124.0 182.6 123.9C181.6 123.7 180.3 123.2 177.6 122.0C176.7 121.6 175.8 121.2 175.6 121.2C175.4 121.2 174.7 121.0 174.1 120.7C173.6 120.3 172.8 120.0 172.4 119.9C172.0 119.8 171.3 119.5 171.0 119.1C170.6 118.8 169.9 118.5 169.3 118.4C168.8 118.3 168.0 118.0 167.6 117.7C167.2 117.5 166.5 117.2 165.9 117.1C165.4 117.0 164.9 116.9 164.9 116.7C164.8 116.6 164.2 116.4 163.5 116.1C162.9 115.9 161.9 115.5 161.4 115.2C160.8 115.0 160.2 114.7 160.1 114.7C159.9 114.8 159.2 114.5 158.5 114.1C157.8 113.8 157.1 113.5 156.9 113.5C156.7 113.5 156.2 113.2 155.8 112.9C155.4 112.6 154.7 112.2 154.2 112.1C153.8 111.9 152.9 111.5 152.4 111.2C151.9 110.8 151.0 110.4 150.5 110.4C150.0 110.3 149.3 110.0 148.9 109.7C148.6 109.5 148.2 109.2 148.0 109.2C147.9 109.2 147.2 109.0 146.4 108.6C145.7 108.3 144.3 107.7 143.4 107.3C142.4 107.0 141.4 106.5 141.1 106.2C140.8 106.0 140.2 105.6 139.6 105.4C137.8 104.7 135.4 103.7 135.1 103.4C134.4 102.9 131.4 101.5 130.4 101.2C129.8 101.1 129.1 100.7 128.8 100.5C128.5 100.2 128.0 100.0 127.9 100.0C127.4 100.0 124.2 98.7 122.6 97.9C122.0 97.5 121.3 97.3 121.1 97.3C120.9 97.3 120.3 97.0 119.8 96.8C119.2 96.5 118.2 96.1 117.6 96.0C116.9 95.9 115.8 95.5 115.1 95.3C113.0 94.5 109.7 93.5 108.1 93.2C107.2 93.1 106.2 92.8 105.7 92.6C105.2 92.4 103.3 92.1 101.6 91.9C99.8 91.7 97.5 91.4 96.4 91.2C94.1 90.9 84.0 91.1 82.2 91.5C81.6 91.6 80.0 91.9 78.6 92.1C77.2 92.4 75.8 92.8 75.5 93.0C75.2 93.2 74.4 93.5 73.9 93.7C72.4 94.0 72.5 94.9 73.9 95.6C74.5 95.9 75.2 96.4 75.6 96.7C76.0 97.0 76.5 97.2 76.6 97.2C76.8 97.2 77.1 97.5 77.4 97.8C77.7 98.1 78.2 98.5 78.6 98.7C79.0 98.9 80.5 100.2 82.0 101.5C84.3 103.6 84.7 104.1 85.5 105.9C86.1 107.1 86.6 108.0 86.8 108.1C86.9 108.2 87.0 108.6 87.0 109.0C87.0 109.3 87.2 110.1 87.5 110.6C87.9 111.3 88.1 112.4 88.2 113.6C88.3 114.7 88.6 116.0 88.7 116.4C89.7 119.1 89.8 125.1 89.0 131.1C88.8 133.3 88.5 136.1 88.4 137.3C88.3 138.6 88.1 139.8 87.9 140.1C87.7 140.4 87.5 141.5 87.4 142.5C87.2 144.7 85.9 149.7 85.4 150.6C85.2 150.9 84.8 151.7 84.6 152.4C84.4 153.0 84.1 153.8 83.8 154.1C83.5 154.4 83.2 154.9 83.0 155.3C82.0 157.0 81.5 157.7 80.5 158.7C78.5 160.6 76.9 161.7 76.2 161.9C75.8 162.0 74.9 162.3 74.3 162.7C73.7 163.0 72.8 163.3 72.4 163.3C72.0 163.3 71.2 163.4 70.7 163.5C70.2 163.6 68.0 163.6 65.9 163.4L61.9 163.2L58.3 161.5C56.4 160.5 54.7 159.6 54.6 159.5C54.5 159.4 53.8 158.8 53.0 158.3C51.3 157.1 49.8 155.7 47.8 153.2C46.9 152.1 45.9 151.0 45.7 150.7C45.5 150.5 44.7 149.4 44.1 148.3C43.5 147.2 42.8 146.2 42.6 146.0C42.3 145.6 41.1 142.7 40.8 141.4C40.7 141.0 40.4 140.3 40.2 139.9C40.0 139.5 39.7 138.4 39.5 137.5C39.1 135.5 38.4 134.0 37.8 134.0C37.5 134.0 36.7 134.6 35.9 135.3C33.7 137.3 30.5 140.5 30.5 140.7C30.5 140.8 30.3 141.1 30.0 141.4C29.7 141.7 29.2 142.3 29.0 142.9C28.7 143.4 27.9 144.8 27.2 145.9C26.6 147.0 25.5 148.9 24.9 150.2C24.2 151.6 23.6 152.8 23.4 153.1C23.3 153.4 22.7 154.8 22.2 156.2C21.7 157.7 21.0 159.7 20.7 160.6C20.3 161.6 20.0 162.7 20.0 163.1C20.0 163.6 19.8 165.0 19.5 166.4C19.2 167.7 19.0 169.5 19.0 170.3C19.0 171.2 19.0 173.2 19.0 174.8C19.0 176.3 19.1 178.2 19.3 178.9C19.4 179.6 19.7 181.2 19.9 182.5C20.4 186.7 21.1 189.6 23.3 197.2C23.5 198.1 23.8 199.3 23.9 199.9C24.0 200.4 24.3 201.3 24.5 201.8C24.7 202.2 25.0 203.3 25.1 204.1C25.2 204.9 25.5 206.0 25.8 206.5C26.0 207.0 26.4 208.1 26.5 208.8C26.7 209.5 27.1 210.5 27.4 210.9C27.7 211.4 28.0 212.1 28.0 212.4C28.0 212.8 28.2 213.4 28.4 213.7C28.6 214.1 28.9 215.1 29.0 215.8C29.2 216.5 29.5 217.5 29.8 218.0C30.0 218.5 30.2 219.0 30.2 219.2C30.2 219.4 30.6 220.3 31.0 221.1C31.4 222.0 31.8 223.1 31.9 223.5C32.0 224.0 32.3 224.9 32.7 225.5C33.0 226.1 33.3 226.8 33.2 227.1C33.2 227.3 33.5 228.2 33.9 229.0C34.2 229.9 34.5 230.8 34.5 231.0C34.5 231.2 34.8 232.0 35.1 232.6C35.5 233.3 35.9 234.6 36.1 235.4C36.9 238.5 37.7 241.7 38.1 242.5C38.3 243.0 38.5 244.2 38.6 245.1C38.7 246.1 39.0 247.3 39.1 248.0C40.5 252.6 40.3 275.9 38.9 280.0C38.6 280.6 38.4 281.9 38.3 282.8C38.2 283.7 38.0 284.8 37.6 285.4C37.3 285.9 37.0 286.7 36.9 287.1C36.7 287.9 36.4 287.9 36.0 287.3ZM155.1 244.0C152.9 243.8 151.3 243.4 149.0 242.3C148.5 242.1 147.0 240.9 145.6 239.7C142.8 237.2 141.4 235.0 140.7 231.9C140.6 231.1 140.3 229.7 140.1 228.9C139.6 226.9 139.9 217.6 140.4 216.3C140.6 215.8 140.8 214.7 140.9 213.9C141.0 212.8 141.3 212.0 141.7 211.5C142.0 211.0 142.4 210.2 142.6 209.5C143.1 208.1 146.5 204.4 147.8 204.0C148.2 203.8 148.8 203.5 149.0 203.3C151.4 201.3 159.9 200.6 163.6 202.2C164.6 202.6 165.5 203.0 165.7 203.0C166.0 203.0 167.7 204.0 169.0 205.1C170.2 206.0 172.7 209.5 172.9 210.5C173.0 211.0 173.2 211.6 173.4 212.0C174.8 214.2 176.2 224.4 175.2 225.2C174.3 225.9 172.5 226.1 162.6 226.3C151.5 226.5 149.4 226.7 149.3 227.7C149.2 228.0 149.4 228.5 149.7 228.8C149.9 229.1 150.5 230.1 151.0 231.1C151.9 232.9 153.3 234.2 155.1 234.7C155.6 234.9 156.1 235.1 156.1 235.3C156.2 235.4 156.9 235.5 157.6 235.5C158.3 235.5 159.5 235.6 160.3 235.8C161.8 236.1 161.9 236.1 163.0 235.4C163.7 235.1 164.4 234.8 164.7 234.8C164.9 234.8 165.9 234.2 166.9 233.5C167.8 232.8 168.7 232.2 168.9 232.2C169.0 232.2 169.7 232.8 170.5 233.6C174.0 237.1 174.2 237.4 173.7 238.6C173.3 239.6 170.9 241.2 168.5 242.1C167.2 242.6 166.0 243.2 165.7 243.4C165.2 243.7 159.2 244.3 157.9 244.2C157.6 244.2 156.3 244.1 155.1 244.0ZM207.1 243.9C204.5 243.5 202.0 242.5 200.6 241.3C200.1 240.9 199.6 240.5 199.5 240.5C199.1 240.5 195.5 235.9 194.8 234.5C193.0 230.7 192.2 223.3 193.1 217.5C193.8 212.9 195.9 208.9 199.1 205.6C200.8 204.0 202.9 202.9 206.8 201.8C208.8 201.3 215.2 201.5 216.3 202.2C216.8 202.5 217.5 202.8 218.0 202.9C220.7 203.4 224.1 206.7 225.5 210.0C225.8 210.8 226.3 211.7 226.5 212.0C226.8 212.3 227.0 213.2 227.1 213.9C227.2 214.6 227.5 215.8 227.7 216.7C228.1 217.8 228.2 219.1 228.3 221.6C228.3 225.0 228.3 225.1 227.7 225.7L227.0 226.4L215.2 226.5C206.3 226.6 203.2 226.7 202.8 227.0C201.1 227.9 204.4 233.5 207.7 234.9C209.5 235.7 213.3 236.0 214.7 235.4C215.2 235.1 216.1 234.8 216.8 234.6C217.4 234.5 218.7 233.9 219.6 233.3C221.6 232.1 221.4 232.1 223.9 234.3C227.6 237.5 227.6 238.0 224.6 240.4C223.4 241.3 221.2 242.5 220.6 242.5C220.5 242.5 219.8 242.8 219.1 243.1C216.9 244.3 212.1 244.6 207.1 243.9ZM81.0 243.5C79.9 243.2 79.5 242.8 79.2 241.6C79.1 241.1 79.0 229.0 79.0 214.2C79.0 187.9 79.0 187.8 79.5 187.2C80.5 185.9 80.4 185.9 91.9 186.0L102.8 186.0L105.5 186.8C108.7 187.6 112.3 189.2 113.4 190.3C113.8 190.7 114.8 191.6 115.5 192.3C118.3 194.9 119.8 197.8 120.5 202.0C121.4 206.6 121.2 226.3 120.3 229.8C119.4 233.8 115.3 238.7 111.4 240.7C108.7 242.0 108.2 242.2 105.6 242.7C104.2 243.0 102.7 243.4 102.2 243.5C101.2 243.8 82.3 243.8 81.0 243.5ZM248.6 243.5C247.4 243.0 247.4 243.3 247.4 223.1C247.4 212.7 247.5 203.8 247.6 203.4C248.0 201.9 248.2 201.8 251.7 201.9C255.3 201.9 255.7 202.1 256.5 203.5C257.3 204.9 257.8 205.0 259.3 203.9C263.6 201.0 268.6 200.5 272.8 202.6C274.7 203.5 278.5 206.8 278.5 207.5C278.5 208.3 279.8 207.6 281.0 206.2C283.8 203.0 287.0 201.7 291.9 201.6C295.1 201.6 295.1 201.6 296.8 202.5C298.7 203.5 302.0 205.9 302.0 206.3C302.0 206.5 302.3 207.1 302.8 207.7C303.2 208.3 303.5 209.0 303.5 209.3C303.5 209.5 303.8 210.1 304.1 210.6C304.5 211.1 304.8 211.9 304.8 212.3C304.8 212.8 304.9 214.0 305.2 215.0C305.6 216.7 305.6 218.3 305.6 229.6L305.6 242.3L304.9 242.9C304.3 243.6 304.1 243.6 301.3 243.7C295.9 243.9 296.2 244.8 296.1 229.2C296.0 217.2 295.9 216.0 295.1 213.9C294.8 213.2 291.8 211.0 290.6 210.6C287.4 209.6 283.9 210.9 282.0 213.7L281.1 215.1L281.0 228.7C280.9 236.2 280.8 242.6 280.7 242.8C280.3 243.6 279.6 243.8 276.7 243.7C274.3 243.7 273.8 243.7 273.1 243.3C271.7 242.3 271.8 242.6 271.8 229.5C271.7 215.6 271.7 215.3 269.8 212.9C268.8 211.6 268.7 211.5 266.8 211.1C265.4 210.8 264.4 210.7 262.8 210.9L260.7 211.0L259.2 212.5C257.2 214.4 257.3 213.6 257.3 228.5C257.2 235.2 257.2 240.9 257.1 241.2C257.0 241.5 256.9 242.0 256.9 242.3C256.7 243.3 255.2 243.8 251.9 243.7C250.4 243.7 248.9 243.6 248.6 243.5ZM103.8 234.1C104.3 233.7 104.9 233.5 105.2 233.5C106.3 233.5 110.4 228.8 110.6 227.3C110.7 226.8 110.9 226.0 111.1 225.6C111.5 224.2 111.6 206.1 111.2 204.1C111.0 203.1 110.7 202.0 110.6 201.5C110.4 200.3 106.9 197.0 104.8 195.9L103.1 195.1L96.6 195.0C90.0 194.8 89.1 194.9 88.6 195.8C88.3 196.3 88.4 233.7 88.8 234.3C89.2 235.1 102.4 234.9 103.8 234.1ZM362.6 222.5C361.8 221.7 360.7 220.5 360.1 219.8C359.5 219.2 357.9 217.4 356.4 215.9C355.0 214.4 353.6 212.8 353.3 212.3C353.0 211.7 350.9 209.2 349.9 208.1C348.4 206.6 347.7 205.6 347.4 204.7C347.1 203.6 347.1 203.5 347.8 202.1C348.2 201.3 348.8 200.3 349.2 199.9C349.5 199.4 349.8 199.0 349.8 198.9C349.8 198.7 350.2 198.0 350.8 197.1C351.7 195.8 352.9 194.4 356.3 190.4C357.0 189.6 358.0 188.5 358.4 187.9C358.8 187.4 359.5 186.5 359.9 185.9C362.2 183.0 362.6 182.2 362.2 181.6C362.0 181.3 361.6 180.7 361.4 180.3C361.1 179.8 360.2 178.6 359.4 177.7C358.5 176.7 357.6 175.5 357.2 175.0C356.9 174.5 355.8 173.2 354.8 172.0C353.7 170.8 352.4 169.3 351.9 168.6C351.3 167.9 350.2 166.5 349.2 165.5C346.1 162.0 345.9 160.6 347.8 157.4C349.8 154.1 350.5 153.0 351.2 152.4C351.5 152.1 352.0 151.5 352.3 151.0C352.6 150.5 353.2 149.7 353.6 149.2C355.3 147.2 355.6 146.8 356.5 145.4C357.0 144.6 358.0 143.3 358.7 142.6C359.4 141.9 360.2 141.0 360.5 140.5C361.2 139.2 363.6 137.2 364.8 137.0C367.2 136.4 369.4 138.1 375.7 145.5C376.7 146.7 377.9 148.0 378.3 148.5C380.8 151.2 383.2 155.1 383.2 156.5C383.2 157.4 382.4 159.8 381.6 161.3C381.3 161.9 381.0 162.6 381.0 162.8C381.0 163.0 380.7 163.6 380.3 164.0C378.8 165.7 377.0 168.1 376.6 168.9C376.4 169.3 375.8 170.3 375.2 171.1C373.1 173.7 372.6 174.3 371.4 176.1C370.8 177.1 370.0 178.2 369.8 178.5C369.1 179.4 369.1 179.9 369.8 180.3C370.4 180.8 373.2 183.9 374.8 185.9C375.4 186.6 376.1 187.5 376.4 187.8C376.7 188.1 377.6 189.3 378.4 190.5C379.2 191.7 380.1 193.0 380.5 193.4C380.9 193.9 381.2 194.4 381.2 194.6C381.2 194.8 381.5 195.2 381.8 195.6C383.1 197.3 383.1 200.6 381.9 202.5C381.5 203.0 381.2 203.7 381.1 204.1C381.0 204.4 380.5 205.3 380.0 206.0C379.4 206.8 378.5 208.2 377.8 209.1C376.7 210.8 375.0 213.0 373.5 214.9C373.2 215.4 372.3 216.5 371.5 217.5C370.7 218.5 369.1 220.3 367.8 221.6C364.9 224.6 364.7 224.6 362.6 222.5ZM156.9 218.5C157.8 218.6 160.1 218.6 162.0 218.6C166.0 218.6 166.4 218.3 166.1 216.2C165.8 213.8 164.0 211.7 161.2 210.6C158.7 209.7 157.0 209.7 154.4 211.0C152.1 212.1 151.0 213.3 150.0 215.8C149.3 217.5 149.5 218.0 151.0 218.0C151.5 218.0 152.3 218.2 152.8 218.4C153.2 218.6 154.0 218.6 154.4 218.6C154.8 218.5 155.9 218.5 156.9 218.5ZM216.1 218.3C219.3 218.1 219.4 217.6 217.4 214.3C216.1 212.1 215.1 211.0 214.1 210.9C213.5 210.8 213.0 210.6 212.8 210.4C212.3 210.0 208.3 210.5 206.7 211.1C205.0 211.7 204.5 212.3 203.0 214.8C201.9 216.7 201.8 216.9 202.4 217.7C202.7 218.1 203.1 218.2 203.9 218.3C206.0 218.5 213.8 218.5 216.1 218.3ZM73.2 135.3C74.4 135.2 74.8 135.1 75.6 134.3C77.0 132.8 76.9 131.4 75.3 129.1C74.7 128.1 74.0 127.3 73.8 127.1C73.6 127.0 73.0 126.5 72.4 125.9C71.9 125.4 70.8 124.7 70.1 124.3C69.3 124.0 68.2 123.5 67.6 123.2C66.4 122.5 63.0 121.8 60.4 121.6C58.6 121.5 58.2 121.5 57.1 122.0C56.4 122.3 55.3 122.6 54.6 122.6C53.8 122.6 53.2 122.7 53.1 122.8C52.8 123.1 53.0 124.8 53.4 125.4C54.1 126.6 57.8 130.3 58.6 130.7C59.0 130.9 59.9 131.5 60.6 132.0C61.3 132.6 61.9 133.0 62.1 133.0C62.3 133.0 64.0 133.8 66.6 135.0C68.2 135.8 68.6 135.8 73.2 135.3ZM421.1 129.4C420.5 128.5 420.7 127.3 421.7 126.2C421.9 126.0 422.2 125.5 422.5 125.1C424.1 122.0 429.4 116.1 433.2 113.2C435.0 111.7 440.5 108.4 441.6 108.0C442.2 107.8 442.9 107.5 443.1 107.2C443.4 107.0 443.9 106.7 444.2 106.6C444.6 106.5 445.6 106.1 446.4 105.7C447.3 105.3 448.2 105.0 448.5 105.0C448.8 105.0 449.7 104.7 450.4 104.4C451.2 104.1 452.4 103.7 453.0 103.6C453.6 103.5 456.3 102.9 458.9 102.3C463.1 101.3 464.1 101.2 468.2 101.0C470.7 100.9 473.8 100.6 474.9 100.4C476.2 100.2 478.6 100.0 480.8 100.0C485.5 100.0 491.4 99.6 493.4 99.1C494.2 98.9 496.0 98.7 497.4 98.7C499.1 98.7 500.4 98.6 501.6 98.2C502.6 97.9 504.1 97.6 504.9 97.5C505.7 97.3 507.0 96.9 507.8 96.6C508.6 96.3 509.6 96.0 510.2 96.0C510.7 96.0 511.5 95.7 512.1 95.4C512.7 95.0 513.4 94.8 513.7 94.8C514.4 94.7 515.5 94.2 516.0 93.7C516.1 93.5 516.7 93.2 517.1 93.1C517.6 93.1 518.9 92.5 520.0 91.9C521.1 91.3 522.0 90.8 522.1 90.8C522.4 90.8 530.2 85.5 531.3 84.4C532.6 83.4 532.8 83.1 533.2 82.7C533.5 82.4 534.1 81.8 534.7 81.3C536.1 80.1 538.8 76.1 539.7 74.0C540.6 71.9 540.6 69.8 539.9 66.0C539.3 63.0 539.1 62.5 537.6 59.3C535.6 55.1 531.4 50.1 527.5 47.4C526.5 46.7 525.4 45.9 525.0 45.6C523.0 43.9 517.0 40.7 516.0 40.8C515.7 40.8 514.9 40.4 514.2 40.1L512.9 39.4L505.5 39.4C498.4 39.4 498.1 39.4 496.9 40.0C496.2 40.3 495.1 40.6 494.5 40.7C493.9 40.7 493.1 40.9 492.9 41.1C492.6 41.3 491.9 41.6 491.4 41.7C490.5 42.0 488.7 43.0 483.7 45.8C482.8 46.2 480.9 47.4 479.5 48.4C478.1 49.3 476.7 50.3 476.3 50.5C475.9 50.8 475.5 51.1 475.4 51.2C475.2 51.3 474.6 51.8 474.0 52.1C473.4 52.5 472.3 53.4 471.6 54.0C469.9 55.6 467.0 57.5 466.2 57.5C465.3 57.5 464.8 57.0 464.5 55.9C464.2 54.6 464.7 45.3 465.1 43.0C465.3 42.0 465.5 40.8 465.5 40.3C465.5 39.9 465.8 38.7 466.1 37.7C466.5 36.7 466.9 35.2 467.0 34.3C467.2 33.4 467.5 32.3 467.6 32.0C467.8 31.7 468.1 30.8 468.2 30.1C468.4 29.4 468.7 28.3 469.0 27.8C469.3 27.3 469.5 26.8 469.5 26.7C469.5 25.7 474.9 19.7 476.6 18.8C477.0 18.6 477.9 18.0 478.6 17.4C479.3 16.8 480.9 15.7 482.1 14.9C483.3 14.0 484.7 13.1 485.1 12.9C485.7 12.4 487.8 11.5 492.9 9.2C493.1 9.1 494.4 8.7 495.7 8.2C505.4 5.1 514.2 5.4 522.1 9.2C523.8 10.1 525.3 10.9 525.4 11.0C525.4 11.1 526.1 11.6 526.8 12.0C527.6 12.4 528.9 13.3 529.7 14.1C530.5 14.8 532.0 16.1 533.1 17.0C534.2 17.9 535.3 19.1 535.7 19.8C536.1 20.4 537.2 21.6 538.0 22.5C539.7 24.3 541.5 26.9 542.6 29.2C544.7 33.9 545.3 35.4 546.0 38.1C546.2 38.8 546.6 40.2 546.9 41.1C547.2 42.1 547.6 44.1 547.8 45.6C547.9 47.1 548.2 49.2 548.3 50.2C549.1 56.5 548.5 71.2 547.2 78.2C547.1 78.9 546.9 80.1 546.7 80.9C546.6 81.7 546.3 83.0 546.2 83.8C546.1 84.5 545.7 85.9 545.5 86.8C545.2 87.6 544.9 89.0 544.7 89.9C544.6 90.7 544.2 91.6 544.0 91.9C543.8 92.2 543.5 92.9 543.4 93.5C543.3 94.1 542.8 95.5 542.3 96.6C541.7 97.7 541.2 98.8 541.1 99.1C540.9 99.7 537.6 105.2 536.8 106.2C535.7 107.6 529.1 114.1 528.0 115.0C527.4 115.4 526.0 116.3 525.0 116.9C524.0 117.5 522.4 118.4 521.6 118.9C519.8 120.1 518.2 120.8 514.8 122.0C513.3 122.5 511.9 123.0 511.6 123.2C511.3 123.4 510.2 123.6 509.2 123.8C508.2 123.9 507.0 124.2 506.5 124.4C506.0 124.6 504.6 124.9 503.4 125.0C501.3 125.2 499.8 125.4 495.9 126.0C492.8 126.5 484.7 126.3 479.2 125.6C476.4 125.3 473.7 125.0 473.2 125.0C472.7 125.0 471.8 124.8 471.3 124.6C470.8 124.4 469.0 124.1 467.3 124.0C465.5 123.8 463.3 123.5 462.2 123.2C461.2 123.0 458.6 122.6 456.5 122.5C454.4 122.3 451.9 122.2 451.0 122.1C448.3 121.9 441.2 122.6 440.0 123.2C439.5 123.5 438.7 123.8 438.4 123.8C437.6 123.8 432.3 125.3 430.6 126.0C429.9 126.3 428.5 126.9 427.5 127.4C426.5 127.9 425.2 128.5 424.8 128.7C424.3 128.9 423.6 129.3 423.2 129.5C422.3 130.2 421.6 130.1 421.1 129.4Z"/></symbol></svg>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const { price, oldPrice } = SETTINGS;
+  const buy = /^https?:\/\//i.test(SETTINGS.buyLink.trim()) ? SETTINGS.buyLink.trim() : "";
+  const id = SETTINGS.formspree.trim().split("/").pop();
+
+  // السعر ونسبة الخصم
+  $$("[data-price]").forEach(el => {
+    el.textContent = price;
+    if (oldPrice) { const s = document.createElement("s"); s.textContent = oldPrice; el.append(s); }
+  });
+  const num = t => parseFloat(t.replace(/[^\d.]/g, "")), off = Math.floor((1 - num(price) / num(oldPrice)) * 100);
+  $$("[data-off]").forEach(el => off > 0 ? el.textContent = el.textContent.replace(/\d+/, off) : el.remove());
+
+  // قائمة الانتظار، أو زر الشراء بعد الإطلاق
+  if (buy) $$("[data-pre]").forEach(el => el.remove());
+  $$("[data-wl]").forEach(form => {
+    if (buy) {
+      const a = document.createElement("a");
+      a.className = "btn"; a.href = buy; a.textContent = "اضغط هنا للشراء"; a.style.marginTop = "20px";
+      return form.replaceWith(a);
+    }
+    const msg = form.querySelector(".msg"), btn = form.querySelector("button"), email = form.elements.email;
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!email.checkValidity()) { msg.textContent = "تأكد من الإيميل، مثل: name@example.com"; return email.focus(); }
+      if (!id) return msg.textContent = "هاي نسخة معاينة. التسجيل بيشتغل بعد ربط Formspree.";
+      btn.disabled = true; msg.textContent = "لحظة...";
+      try {
+        const r = await fetch("https://formspree.io/f/" + id, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        if (!r.ok) throw r.status;
+        form.classList.add("done"); msg.textContent = "تم تسجيلك. بيوصلك إيميل أول ما ينزل الكورس.";
+      } catch { msg.textContent = "ما زبط التسجيل. جرّب كمان مرة، أو راسلنا على Instagram."; }
+      btn.disabled = false;
+    });
+  });
+  if (buy) { $("[data-go]").textContent = "اشترِ الكورس"; $("[data-go]").href = buy; }
+
+  // النماذج: لإضافة نموذج، انسخ سطر وغيّر اسم الملف
+  const R = [
+    ["dua", "دعاء في المطر", "Muse", "مجاني بحد استخدام", "صورة وحدة بتتحرك: مطر وضوء، والدعاء بيظهر كلمة كلمة. أبسط نوع تبدأ فيه."],
+    ["doors", "الخروج من التعطيل", "Instinct", "مجاني بدعوة", "موشن كامل: أبواب بتنفتح ونور بيكبر مع كل جملة."],
+    ["righteous", "المرأة الصالحة", "Gemini Pro", "مدفوع", "شخصية مرسومة بلا ملامح، والرموز حواليها بتتغير حسب المعنى."],
+    ["candle", "نور الشمعة", "Muse", "مجاني بحد استخدام", "مشهد هادي واحد وضو شمعة، بينفع للخواطر والتذكير."],
+    ["sakan", "لتسكنوا إليها", "Gemini Pro", "مدفوع", "تدبّر آية بشخصيتين بلا ملامح، وألوان بتتبدل مع الكلام."],
+    ["shade", "ثم تولَّ إلى الظل", "Claude", "مدفوع", "قصة كاملة بمشاهد كثيرة، وعلى أسلوبها انبنت مهارة «ستايل الريلز القصصي»."]
+  ];
+  const v = $("#player"), snd = $("#snd"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const label = () => snd.textContent = v.muted ? "شغّل الصوت" : "سكّر الصوت";
+  const show = (i, play) => {
+    const [f, t, tool, cost, d] = R[i];
+    $("#ct").textContent = t; $("#c1").textContent = tool; $("#c2").textContent = cost; $("#cd").textContent = d;
+    $$("#pick button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    if (play) { v.poster = `media/${f}.webp`; v.src = `media/${f}.mp4`; v.play().catch(() => {}); }
+  };
+  R.forEach(([f, t, tool], i) => {
+    const b = document.createElement("button"), im = new Image();
+    b.type = "button"; im.src = `media/${f}.webp`; im.alt = ""; im.loading = "lazy"; b.append(im, tool);
+    b.setAttribute("aria-label", t + "، " + tool); b.onclick = () => show(i, true); $("#pick").append(b);
+  });
+  show(0);
+  snd.onclick = () => { v.muted = !v.muted; if (v.paused) v.play().catch(() => {}); label(); };
+  v.onclick = () => v.paused ? v.play() : v.pause();
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!calm) v.play().catch(() => {}); } else v.pause(); }, { threshold: .3 }).observe(v);
+
+  // شريط التسجيل بأسفل الجوال
+  const seen = new Map(), bar = new IntersectionObserver(es => {
+    es.forEach(e => seen.set(e.target, e.isIntersecting));
+    $("#bar").classList.toggle("on", ![...seen.values()].some(Boolean));
+  });
+  bar.observe($(".hero .in")); bar.observe($(".arch"));
+}
+</script>
+</body>
+</html>
